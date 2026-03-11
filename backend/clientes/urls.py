@@ -1,8 +1,7 @@
-from django.urls import path
-from . import api_views
+"""
+Compat: este modulo era usado para a API.
 
-urlpatterns = [
-    path("", api_views.listar_clientes),
-    path("<int:cliente_id>/inativar/", api_views.inativar_cliente),
-    path("<int:cliente_id>/reativar/", api_views.reativar_cliente),
-]
+Agora mantemos as rotas da API em `clientes.api_urls`.
+"""
+
+from .api_urls import urlpatterns  # noqa: F401
