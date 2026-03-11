@@ -157,11 +157,4 @@ npm.cmd test -- --watch=false
 
 ---
 
-## Checklist para o video (10 min)
-
-1. Subir backend e frontend.
-2. Rodar `seed_clientes`.
-3. Mostrar listagem padrao (somente ativos).
-4. Ativar o filtro de inativos (`?mostrar_inativos=1`) e mostrar todos.
-5. Inativar e reativar um cliente e mostrar o reflexo na listagem.
-6. Rodar testes (backend e frontend) e mostrar tudo OK.
+Carlos Eduardo Alves de Melo
