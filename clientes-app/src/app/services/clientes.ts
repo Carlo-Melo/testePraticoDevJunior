@@ -6,6 +6,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ClientesService {
 
+  // Backend runs separately on port 8000 (Django/DRF).
   private api = 'http://127.0.0.1:8000/api/clientes/';
 
   constructor(private http: HttpClient) {}
@@ -15,7 +16,7 @@ export class ClientesService {
       ? `${this.api}?mostrar_inativos=1`
       : this.api;
 
-    return this.http.get<any[]>(url);
+    return this.http.get<Array<{ id: number; nome: string; email: string; tipo: string; ativo: boolean; criado_em: string }>>(url);
   }
 
   inativar(id: number) {
