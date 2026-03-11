@@ -1,51 +1,90 @@
-<h2>Clientes</h2>
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <div>
+        <h2>Clientes</h2>
+        <p class="subtitle">Lista via API (Django/DRF) com ativacao/inativacao.</p>
+      </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Nome</th>
-      <th>Email</th>
-      <th>Tipo</th>
-      <th>Criado em</th>
-      <th>Status</th>
-      <th>Ações</th>
-    </tr>
-  </thead>
+      <div class="controls">
+        <label class="toggle">
+          <input
+            type="checkbox"
+            [checked]="mostrarInativos()"
+            (change)="atualizarFiltro($any($event.target).checked)"
+          />
+          Mostrar inativos
+        </label>
 
-  <tbody>
+        <button class="btn btn-primary" type="button" (click)="recarregar()" [disabled]="loading()">
+          Recarregar
+        </button>
+      </div>
+    </div>
 
-@for (cliente of clientes(); track cliente.id) {
-  <tr>
-    <td>{{ cliente.id }}</td>
-    <td>{{ cliente.nome }}</td>
-    <td>{{ cliente.email }}</td>
-    <td>{{ cliente.tipo }}</td>
-    <td>{{ cliente.criado_em }}</td>
+    <div class="statusline">
+      <div class="hint">
+        @if (loading()) { Carregando... } @else { {{ clientes().length }} clientes exibidos }
+      </div>
 
-    <td>
-      @if (cliente.ativo) {
-        Ativo
-      } @else {
-        Inativo
+      @if (error()) {
+        <div class="error">{{ error() }}</div>
       }
-    </td>
-    
-    <td>
-      @if (cliente.ativo) {
-        <button (click)="inativar(cliente.id)">Inativar</button>
-      } @else {
-        <button (click)="reativar(cliente.id)">Reativar</button>
-      }
-    </td>
-  </tr>
-} @empty {
-  <tr>
-    <td colspan="7">Nenhum cliente encontrado.</td>
-  </tr>
-}
+    </div>
 
-  </tbody>
-</table>
+    <div class="table-wrap">
+      <table class="base">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Tipo</th>
+            <th>Criado em</th>
+            <th>Status</th>
+            <th>Acoes</th>
+          </tr>
+        </thead>
 
-<router-outlet />
+        <tbody>
+          @for (cliente of clientes(); track cliente.id) {
+            <tr>
+              <td>{{ cliente.id }}</td>
+              <td>{{ cliente.nome }}</td>
+              <td>{{ cliente.email }}</td>
+              <td>{{ cliente.tipo }}</td>
+              <td>{{ cliente.criado_em | date: 'short' }}</td>
+
+              <td>
+                @if (cliente.ativo) {
+                  <span class="badge badge--ok">Ativo</span>
+                } @else {
+                  <span class="badge badge--muted">Inativo</span>
+                }
+              </td>
+
+              <td>
+                <span class="actions">
+                  @if (cliente.ativo) {
+                    <button class="btn btn-danger" type="button" (click)="inativar(cliente.id)" [disabled]="loading()">
+                      Inativar
+                    </button>
+                  } @else {
+                    <button class="btn btn-primary" type="button" (click)="reativar(cliente.id)" [disabled]="loading()">
+                      Reativar
+                    </button>
+                  }
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7">Nenhum cliente encontrado.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

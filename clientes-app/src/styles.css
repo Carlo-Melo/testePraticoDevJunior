@@ -1,21 +1,237 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap');
+
+:root {
+  --bg0: #0b1220;
+  --bg1: #0f1b32;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-2: rgba(255, 255, 255, 0.12);
+  --text: #eef3ff;
+  --muted: rgba(238, 243, 255, 0.7);
+  --border: rgba(238, 243, 255, 0.16);
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+
+  --brand: #55d6a6;
+  --danger: #ff5a66;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --gap: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
 body {
-    font-family: Arial, sans-serif;
-    margin: 32px;
+  height: 100%;
 }
-table {
-    border-collapse: collapse;
-    width: 100%;
-    margin-top: 16px;
+
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 800px at 10% -10%, rgba(85, 214, 166, 0.25), transparent 60%),
+    radial-gradient(1000px 700px at 110% 10%, rgba(255, 209, 102, 0.22), transparent 60%),
+    radial-gradient(900px 650px at 30% 120%, rgba(120, 132, 255, 0.22), transparent 60%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  letter-spacing: 0.1px;
 }
-th, td {
-    border: 1px solid #ccc;
-    padding: 10px;
-    text-align: left;
+
+.container {
+  max-width: 1120px;
+  padding: 28px 18px 80px;
+  margin: 0 auto;
 }
-a, button {
-    margin-right: 8px;
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
 }
-    .acoes-inline {
-    display: inline;
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(85, 214, 166, 0.08), rgba(255, 209, 102, 0.06));
 }
+
+.header h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  user-select: none;
+}
+
+.toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(238, 243, 255, 0.28);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  border-color: rgba(85, 214, 166, 0.55);
+  background: rgba(85, 214, 166, 0.15);
+}
+
+.btn-danger {
+  border-color: rgba(255, 90, 102, 0.55);
+  background: rgba(255, 90, 102, 0.12);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.statusline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 0;
+}
+
+.error {
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 90, 102, 0.5);
+  background: rgba(255, 90, 102, 0.12);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+.table-wrap {
+  overflow: auto;
+  padding: 12px 18px 18px;
+}
+
+table.base {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+table.base th,
+table.base td {
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(238, 243, 255, 0.12);
+  text-align: left;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+table.base th {
+  position: sticky;
+  top: 0;
+  background: rgba(10, 16, 28, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+table.base tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.badge--ok {
+  border-color: rgba(85, 214, 166, 0.55);
+  background: rgba(85, 214, 166, 0.12);
+}
+
+.badge--muted {
+  border-color: rgba(238, 243, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(238, 243, 255, 0.82);
+}
+
+.actions {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 920px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .controls {
+    justify-content: flex-start;
+  }
+  table.base {
+    min-width: 720px;
+  }
+}
+
