@@ -1,30 +1,7 @@
 from django.core.management import call_command
 from django.test import TestCase
-from django.urls import reverse
 
 from .models import Cliente, TipoCliente
-
-class ClienteViewsTests(TestCase):
-    def setUp(self):
-        self.cliente_1 = Cliente.objects.create(
-            nome="Ana",
-            email="ana@email.com",
-            tipo=TipoCliente.PESSOA_FISICA,
-        )
-        self.cliente_2 = Cliente.objects.create(
-            nome="Bruno",
-            email="bruno@email.com",
-            tipo=TipoCliente.PESSOA_JURIDICA,
-        )
-
-    def test_listagem_carrega_com_status_200(self):
-        response = self.client.get(reverse("lista_clientes"))
-        self.assertEqual(response.status_code, 200)
-
-    def test_listagem_exibe_tipos_dos_clientes(self):
-        response = self.client.get(reverse("lista_clientes"))
-        self.assertContains(response, "Pessoa Física")
-        self.assertContains(response, "Pessoa Jurídica")
 
 
 class SeedClientesCommandTests(TestCase):
@@ -36,35 +13,46 @@ class SeedClientesCommandTests(TestCase):
         self.assertEqual(Cliente.objects.count(), 10)
 
 
-class ClienteListagemTests(TestCase):
-
-    # cliente inativo não aparece na listagem
+class ClienteApiTests(TestCase):
     def setUp(self):
         self.cliente_ativo = Cliente.objects.create(
-            nome="Cliente Ativo",
-            email="ativo@email.com",
+            nome="Cliente API Ativo",
+            email="api.ativo@email.com",
             tipo=TipoCliente.PESSOA_FISICA,
-            ativo=True
+            ativo=True,
         )
-
         self.cliente_inativo = Cliente.objects.create(
-            nome="Cliente Inativo",
-            email="inativo@email.com",
+            nome="Cliente API Inativo",
+            email="api.inativo@email.com",
             tipo=TipoCliente.PESSOA_FISICA,
-            ativo=False
+            ativo=False,
         )
 
-    def test_lista_exibe_apenas_clientes_ativos(self):
-        response = self.client.get(reverse("lista_clientes"))
+    def test_api_lista_por_padrao_so_ativos(self):
+        response = self.client.get("/api/clientes/")
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
 
-        self.assertContains(response, self.cliente_ativo.nome)
-        self.assertNotContains(response, self.cliente_inativo.nome)
+        ids = {item["id"] for item in payload}
+        self.assertIn(self.cliente_ativo.id, ids)
+        self.assertNotIn(self.cliente_inativo.id, ids)
 
-    #filtro mostra clientes inativos
-    def test_lista_com_filtro_exibe_todos_clientes(self):
-        response = self.client.get(
-            reverse("lista_clientes") + "?mostrar_inativos=1"
-        )
+    def test_api_filtro_mostrar_inativos_retorna_todos(self):
+        response = self.client.get("/api/clientes/?mostrar_inativos=1")
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
 
-        self.assertContains(response, self.cliente_ativo.nome)
-        self.assertContains(response, self.cliente_inativo.nome)
+        ids = {item["id"] for item in payload}
+        self.assertIn(self.cliente_ativo.id, ids)
+        self.assertIn(self.cliente_inativo.id, ids)
+
+    def test_api_inativar_e_reativar(self):
+        response = self.client.patch(f"/api/clientes/{self.cliente_ativo.id}/inativar/")
+        self.assertEqual(response.status_code, 200)
+        self.cliente_ativo.refresh_from_db()
+        self.assertFalse(self.cliente_ativo.ativo)
+
+        response = self.client.patch(f"/api/clientes/{self.cliente_ativo.id}/reativar/")
+        self.assertEqual(response.status_code, 200)
+        self.cliente_ativo.refresh_from_db()
+        self.assertTrue(self.cliente_ativo.ativo)

@@ -29,7 +29,7 @@ class Command(BaseCommand):
                 defaults={
                     "nome": item["nome"],
                     "tipo": item["tipo"],
-                    "ativo": True
+                    "ativo": item["ativo"],
                 },
             )
 
